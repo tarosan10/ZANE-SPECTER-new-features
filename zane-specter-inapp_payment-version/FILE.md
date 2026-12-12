@@ -1,4 +1,4 @@
-# CLAUDE.md — ZANE-SPECTER Law Firm Management System
+# FILE.md — ZANE-SPECTER Law Firm Management System
 
 CSE370 Database Systems Lab, Fall 2026 group project (teams of 2-3).
 Source documents (read these before changing anything): the updated EER (`UPDATED_EER_drawio.png`), the 3NF schema (`SCHEMA_3NF.png`), the feature map (`LAWFIRM_FEATURE_MAP_updated.pdf`), and the lab slides (`CSE370_Lab_Intro_Slide__2_.pdf`).
@@ -298,16 +298,7 @@ Users and access
 
 ---
 
-## 10. Working agreements for Claude Code
-
-- **Only build what the user asks for, in the order asked.** Done so far: `schema.sql`, `seed.sql`, `gen_hashes.py`, the Flask skeleton, Feature 6 and Feature 7 (section 12). Feature 12 is built (O2 changed to nullable `admin_id`). Next: whatever the user asks. F3, F4, F8, F9 are on hold.
-- Never invent answers to OPEN items; ask.
-- Keep each feature's SQL in separate, commented functions so each student can explain theirs at the viva.
-- Do not build anything outside the SCOPE section.
-
----
-
-## 11. Project layout and conventions
+## 10. Project layout and conventions
 
 ```
 zane-specter/
