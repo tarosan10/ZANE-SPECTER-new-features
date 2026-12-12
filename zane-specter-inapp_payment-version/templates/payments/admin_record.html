@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Record payment{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Record offline payment for invoice #{{ invoice.invoice_id }}</h1>
+  <p>{{ invoice.kind }}: <strong>{{ invoice.item }}</strong><br>
+     Amount: <strong>${{ "%.2f"|format(invoice.amount) }}</strong> &middot; issued {{ invoice.issued_date }}</p>
+  <p class="notice">Only record a payment you have verified (for example a bank transfer or cash received outside the app). It is saved already verified, marks the invoice Paid, and cannot be undone here.</p>
+
+  <form method="post" action="{{ url_for('payments.admin_record', invoice_id=invoice.invoice_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="method">Payment method</label>
+    <select id="method" name="method" required>
+      <option value="">Choose...</option>
+      {% for m in methods %}
+      <option value="{{ m }}" {% if m == method %}selected{% endif %}>{{ m }}</option>
+      {% endfor %}
+    </select>
+
+    <fieldset class="check-list">
+      <legend>Paid by (tick one or more clients)</legend>
+      {% for c in clients %}
+      <label class="check-item">
+        <input type="checkbox" name="client_ids" value="{{ c.user_id }}" {% if c.user_id in selected %}checked{% endif %}>
+        {{ c.name }} <span class="muted">({{ c.company_name }})</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary">Record verified payment</button>
+    <a class="btn" href="{{ url_for('payments.admin_list') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

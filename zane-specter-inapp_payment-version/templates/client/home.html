@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Client home{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Welcome, {{ current_user.name }}</h1>
+  <p class="muted">Signed in as <strong>{{ current_user.role_label }}</strong>.</p>
+  <p>This is your client home page.</p>
+  <ul>
+    <li><a href="{{ url_for('doc_reviews.new') }}">Submit a document for review</a></li>
+    <li><a href="{{ url_for('doc_reviews.index') }}">My document reviews</a></li>
+    <li><a href="{{ url_for('payments.client_due') }}">Invoices due</a></li>
+  </ul>
+</section>
+{% endblock %}

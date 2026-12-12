@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="card card-narrow error-page">
+  <p class="error-code">{{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  {% if current_user %}
+    <a class="btn btn-primary" href="{{ url_for(current_user.home_endpoint) }}">Back to home</a>
+  {% else %}
+    <a class="btn btn-primary" href="{{ url_for('auth.login') }}">Go to login</a>
+  {% endif %}
+</section>
+{% endblock %}

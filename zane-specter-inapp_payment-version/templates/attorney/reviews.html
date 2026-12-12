@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Doc reviews{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Available doc reviews</h1>
+  <p class="muted">Only reviews whose payment has been verified are listed here.</p>
+  {% if available %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Title</th><th>Client</th><th>Submitted</th><th></th></tr></thead>
+      <tbody>
+      {% for r in available %}
+        <tr>
+          <td><a href="{{ url_for('attorney.review', review_id=r.review_id) }}">{{ r.title }}</a></td>
+          <td>{{ r.company_name }}</td>
+          <td>{{ r.submitted_at }}</td>
+          <td>
+            <form method="post" action="{{ url_for('attorney.accept', review_id=r.review_id) }}" class="inline-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-small">Accept</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No paid reviews are waiting right now.</p>
+  {% endif %}
+</section>
+
+<section class="card section-gap">
+  <h1>My reviews</h1>
+  {% if mine %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Title</th><th>Client</th><th>Status</th><th>Completed</th></tr></thead>
+      <tbody>
+      {% for r in mine %}
+        <tr>
+          <td><a href="{{ url_for('attorney.review', review_id=r.review_id) }}">{{ r.title }}</a></td>
+          <td>{{ r.company_name }}</td>
+          <td><span class="badge badge-{{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span></td>
+          <td>{{ r.completed_at or '' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">You have not accepted any reviews yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

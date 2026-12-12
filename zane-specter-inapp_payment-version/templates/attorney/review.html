@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ r.title }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ r.title }}</h1>
+  <p>
+    Status: <span class="badge badge-{{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span>
+    &middot; Client: {{ r.company_name }} ({{ r.client_name }})
+    &middot; Submitted {{ r.submitted_at }}
+  </p>
+
+  <h2>Document</h2>
+  <p>{{ r.document_name }} <span class="muted">({{ "%.1f"|format(r.document_size / 1024) }} KB)</span>
+    &middot; <a href="{{ url_for('attorney.document', review_id=r.review_id) }}">Download PDF</a></p>
+
+  {% if r.status == 'Pending' %}
+  <form method="post" action="{{ url_for('attorney.accept', review_id=r.review_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-primary">Accept this review</button>
+  </form>
+  {% elif r.status == 'In Review' %}
+  <h2>Your feedback</h2>
+  <form method="post" action="{{ url_for('attorney.complete', review_id=r.review_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="feedback">Feedback for the client</label>
+    <textarea id="feedback" name="feedback" rows="10" maxlength="10000" required></textarea>
+    <button type="submit" class="btn btn-primary">Submit feedback</button>
+  </form>
+  {% else %}
+  <h2>Feedback you submitted</h2>
+  <pre class="pre-wrap">{{ r.feedback }}</pre>
+  <p class="muted">Completed {{ r.completed_at }}</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('attorney.reviews') }}">Back to doc reviews</a></p>
+</section>
+{% endblock %}

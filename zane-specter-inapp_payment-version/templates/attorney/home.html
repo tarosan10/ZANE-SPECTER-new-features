@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}General Attorney home{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Welcome, {{ current_user.name }}</h1>
+  <p class="muted">Signed in as <strong>{{ current_user.role_label }}</strong>.</p>
+  <p>This is the General Attorney home page.</p>
+  <ul>
+    <li><a href="{{ url_for('attorney.reviews') }}">Doc reviews: available and mine</a></li>
+  </ul>
+</section>
+{% endblock %}

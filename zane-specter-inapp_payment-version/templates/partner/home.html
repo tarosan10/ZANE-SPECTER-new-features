@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Managing Partner home{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Welcome, {{ current_user.name }}</h1>
+  <p class="muted">Signed in as <strong>{{ current_user.role_label }}</strong>.</p>
+  <p>This is the Managing Partner home page. You will review leave requests and assign cases from here as features are added.</p>
+</section>
+{% endblock %}

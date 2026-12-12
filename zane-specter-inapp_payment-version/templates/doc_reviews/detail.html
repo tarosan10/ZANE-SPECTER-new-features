@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ r.title }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ r.title }}</h1>
+  <p>
+    Status: <span class="badge badge-{{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span>
+    &middot; Submitted {{ r.submitted_at }}
+    {% if r.attorney_name %}&middot; Reviewer: {{ r.attorney_name }}{% endif %}
+  </p>
+
+  {% if r.payment_status == 'Due' %}
+  <p class="notice">Invoice #{{ r.invoice_id }} (${{ "%.2f"|format(r.amount) }}) is
+  <strong>Due</strong>. An attorney can only pick up this review after the
+  payment is made and verified by an Admin.
+  <a href="{{ url_for('payments.client_due') }}">Go to Invoices due to pay</a>.</p>
+  {# Feature 12: the client pays on the Invoices due page; an Admin verifies it. #}
+  {% else %}
+  <p>Invoice #{{ r.invoice_id }} (${{ "%.2f"|format(r.amount) }}) is <strong>Paid</strong>.</p>
+  {% endif %}
+
+  <h2>Your document</h2>
+  <p>{{ r.document_name }} <span class="muted">({{ "%.1f"|format(r.document_size / 1024) }} KB)</span>
+    &middot; <a href="{{ url_for('doc_reviews.document', review_id=r.review_id) }}">Download PDF</a></p>
+
+  {% if r.status == 'Completed' %}
+  <h2>Attorney feedback</h2>
+  <pre class="pre-wrap">{{ r.feedback }}</pre>
+  <p class="muted">Completed {{ r.completed_at }}</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('doc_reviews.index') }}">Back to my reviews</a></p>
+</section>
+{% endblock %}

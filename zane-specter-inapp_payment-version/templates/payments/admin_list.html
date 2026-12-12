@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Payments awaiting verification</h1>
+  <p class="muted">Clients pay inside the app (simulated). Verify a payment to mark its invoice Paid,
+    or reject it so the client can pay again.</p>
+
+  {% if awaiting %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Payment</th><th>Invoice</th><th>For</th><th>Item</th><th>Paid by</th><th>Method</th><th>Paid at</th><th>Amount</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for p in awaiting %}
+        <tr>
+          <td>#{{ p.payment_id }}</td>
+          <td>#{{ p.invoice_id }}</td>
+          <td>{{ p.kind }}</td>
+          <td>{{ p.item }}</td>
+          <td>{% for c in p.payers %}{{ c.client_name }} <span class="muted">({{ c.company_name }})</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+          <td>{{ p.method }}</td>
+          <td>{{ p.paid_at }}</td>
+          <td>${{ "%.2f"|format(p.amount) }}</td>
+          <td class="actions">
+            <form method="post" action="{{ url_for('payments.admin_verify', payment_id=p.payment_id) }}" class="inline-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-small">Verify</button>
+            </form>
+            <form method="post" action="{{ url_for('payments.admin_reject', payment_id=p.payment_id) }}" class="inline-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-small btn-danger">Reject</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No payments are waiting for verification.</p>
+  {% endif %}
+</section>
+
+<section class="card section-gap">
+  <h1>Invoices due with no payment</h1>
+  <p class="muted">Fallback: if a client paid the firm outside the app, record that payment here.
+    It is saved already verified and the invoice becomes Paid.</p>
+
+  {% if invoices %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Invoice</th><th>For</th><th>Item</th><th>Client</th><th>Issued</th><th>Amount</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for i in invoices %}
+        <tr>
+          <td>#{{ i.invoice_id }}</td>
+          <td>{{ i.kind }}</td>
+          <td>{{ i.item }}</td>
+          <td>{{ i.client_name }} <span class="muted">({{ i.company_name }})</span></td>
+          <td>{{ i.issued_date }}</td>
+          <td>${{ "%.2f"|format(i.amount) }}</td>
+          <td><a class="btn btn-small" href="{{ url_for('payments.admin_record', invoice_id=i.invoice_id) }}">Record offline payment</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No unpaid invoices without a payment.</p>
+  {% endif %}
+</section>
+{% endblock %}

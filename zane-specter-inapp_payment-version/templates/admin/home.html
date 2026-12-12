@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Admin home{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Welcome, {{ current_user.name }}</h1>
+  <p class="muted">Signed in as <strong>{{ current_user.role_label }}</strong>.</p>
+  <p>This is the administrator's home page. Tools for managing clients, lawyers, case types and payments will appear here as features are added.</p>
+  <ul>
+    <li><a href="{{ url_for('payments.admin_list') }}">Payments: verify client payments, or record an offline one</a></li>
+  </ul>
+</section>
+{% endblock %}

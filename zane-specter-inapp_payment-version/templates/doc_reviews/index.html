@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My doc reviews{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>My document reviews</h1>
+  <p><a class="btn btn-primary" href="{{ url_for('doc_reviews.new') }}">Submit a new document</a></p>
+
+  {% if reviews %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Title</th><th>Submitted</th><th>Review status</th><th>Payment</th></tr>
+      </thead>
+      <tbody>
+      {% for r in reviews %}
+        <tr>
+          <td><a href="{{ url_for('doc_reviews.detail', review_id=r.review_id) }}">{{ r.title }}</a></td>
+          <td>{{ r.submitted_at }}</td>
+          <td><span class="badge badge-{{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span></td>
+          <td>${{ "%.2f"|format(r.amount) }} &ndash;
+            <span class="badge badge-{{ r.payment_status|lower }}">{{ r.payment_status }}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">You have not submitted any documents yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

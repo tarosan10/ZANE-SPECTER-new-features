@@ -1,0 +1,174 @@
+/* ZANE-SPECTER: base styles. No external fonts or libraries (CSP allows this site only). */
+:root {
+  --navy: #14213d;
+  --bg: #f4f5f8;
+  --card: #ffffff;
+  --text: #1d2433;
+  --muted: #5b6475;
+  --border: #d9dde5;
+  --accent: #14213d;
+  --danger: #b3261e;
+  --danger-bg: #fdeceb;
+  --info: #1f4e8c;
+  --info-bg: #e8f0fb;
+  --ok: #1b6e3c;
+  --ok-bg: #e7f5ec;
+}
+
+/* Each role gets its own accent colour so it is obvious who is logged in */
+body.role-admin { --accent: #8e3b46; }
+body.role-client { --accent: #1f6f8b; }
+body.role-general-attorney { --accent: #2d6a4f; }
+body.role-managing-partner { --accent: #6a4c93; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--info); }
+
+/* Navbar */
+.site-header { background: var(--navy); border-bottom: 4px solid var(--accent); }
+.navbar {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.brand { color: #fff; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; }
+.nav-menu { flex: 1; display: flex; align-items: center; gap: 1.5rem; }
+.nav-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; flex: 1; }
+.nav-links a, .nav-user a { color: #dfe4f0; text-decoration: none; }
+.nav-links a:hover, .nav-user a:hover { color: #fff; text-decoration: underline; }
+.nav-user { display: flex; align-items: center; gap: 0.75rem; color: #dfe4f0; }
+.nav-user form { margin: 0; }
+.role-badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+}
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #5d6a8a;
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+
+/* Layout */
+.container { width: 100%; max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; flex: 1; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+.card-narrow { max-width: 420px; margin: 2rem auto; }
+h1 { margin-top: 0; font-size: 1.5rem; }
+.muted { color: var(--muted); }
+.site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1rem; }
+
+/* Forms and buttons */
+label { display: block; font-weight: 600; margin: 1rem 0 0.25rem; }
+input[type="email"], input[type="password"], input[type="text"], textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn {
+  display: inline-block;
+  font: inherit;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary { background: var(--navy); color: #fff; margin-top: 1.25rem; }
+.btn-primary:hover { background: #1f3260; }
+.btn-link { background: none; color: #dfe4f0; padding: 0.2rem 0.4rem; text-decoration: underline; }
+.btn-link:hover { color: #fff; }
+
+/* Tables, badges and text blocks */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table th { font-size: 0.85rem; color: var(--muted); }
+.badge { display: inline-block; font-size: 0.8rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: #e9ecf3; color: var(--text); }
+.badge-pending, .badge-due { background: #fff3d6; color: #7a5600; }
+.badge-in-review, .badge-awaiting { background: var(--info-bg); color: var(--info); }
+.badge-completed, .badge-paid { background: var(--ok-bg); color: var(--ok); }
+.notice { background: #fff8e5; border: 1px solid #f0dca0; border-radius: 6px; padding: 0.7rem 1rem; }
+.pre-wrap { white-space: pre-wrap; word-wrap: break-word; background: #f8f9fb; border: 1px solid var(--border); border-radius: 6px; padding: 0.8rem 1rem; font: inherit; }
+textarea { resize: vertical; }
+h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+.section-gap { margin-top: 1.5rem; }
+.inline-form { margin: 0; }
+.btn-small { padding: 0.25rem 0.8rem; background: var(--navy); color: #fff; }
+.btn-small:hover { background: #1f3260; }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #8f1f19; }
+/* Feature 12: pay form inside a table row, and the Verify / Reject buttons side by side */
+.pay-form { display: flex; gap: 0.4rem; align-items: center; }
+.pay-form select { width: auto; padding: 0.25rem 0.5rem; }
+.actions { white-space: nowrap; }
+.actions .inline-form { display: inline-block; margin-right: 0.3rem; }
+
+/* Flash messages */
+.flash {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+}
+.flash-error { background: var(--danger-bg); color: var(--danger); border-color: #f1c4c1; }
+.flash-info { background: var(--info-bg); color: var(--info); border-color: #c5d8f2; }
+.flash-success { background: var(--ok-bg); color: var(--ok); border-color: #bfe3cc; }
+.flash-close { background: none; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; color: inherit; }
+
+/* Error pages */
+.error-page { text-align: center; }
+.error-code { font-size: 3rem; font-weight: 700; margin: 0; color: var(--muted); }
+
+/* Small screens: collapse the menu */
+@media (max-width: 720px) {
+  .nav-toggle { display: inline-block; }
+  .nav-menu { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .navbar.open .nav-menu { display: flex; }
+  .nav-links { flex-direction: column; gap: 0.5rem; }
+}
+
+/* Feature 12: record-payment form */
+select { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; background: #fff; }
+select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.check-list { border: 1px solid var(--border); border-radius: 6px; margin: 1rem 0 0; padding: 0.6rem 1rem; }
+.check-list legend { font-weight: 600; padding: 0 0.4rem; }
+.check-item { display: block; font-weight: 400; margin: 0.3rem 0; }
+.check-item input { margin-right: 0.5rem; }
+
+/* Feature 6: file upload field */
+input[type=file] { display: block; width: 100%; margin: 0.25rem 0 1rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; background: #fff; }

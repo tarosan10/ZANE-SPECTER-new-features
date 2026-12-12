@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Invoices due{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Invoices due</h1>
+  <p class="notice">Pay an invoice here. This is a <strong>simulated payment</strong>: no card
+    number or bank details are asked for or stored. After you pay, an Admin verifies the payment.
+    The invoice stays <strong>Due</strong> until it is verified (a document review can be picked up
+    by an attorney only after that).</p>
+
+  {% if invoices %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Invoice</th><th>For</th><th>Item</th><th>Issued</th><th>Amount due</th><th>Payment</th></tr>
+      </thead>
+      <tbody>
+      {% for i in invoices %}
+        <tr>
+          <td>#{{ i.invoice_id }}</td>
+          <td>{{ i.kind }}</td>
+          <td>{{ i.item }}</td>
+          <td>{{ i.issued_date }}</td>
+          <td>${{ "%.2f"|format(i.amount) }} <span class="badge badge-due">Due</span></td>
+          <td>
+            {% if i.payment_id is none %}
+            <form method="post" action="{{ url_for('payments.pay', invoice_id=i.invoice_id) }}" class="inline-form pay-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <select name="method" aria-label="Payment method for invoice {{ i.invoice_id }}" required>
+                {% for m in methods %}
+                <option value="{{ m }}">{{ m }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-small">Pay now</button>
+            </form>
+            {% else %}
+            <span class="badge badge-awaiting">Awaiting verification</span>
+            <span class="muted">{{ i.method }}, paid {{ i.paid_at }}</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">You have nothing to pay right now.</p>
+  {% endif %}
+</section>
+{% endblock %}
