@@ -78,7 +78,7 @@ stand-in, so also run the app once against real MySQL.
 ```
 zane-specter/
 ├── README.md
-├── CLAUDE.md               # project spec, decisions and conventions (read this first)
+├── FILE.md               # project spec, decisions and conventions (read this first)
 ├── requirements.txt
 ├── .env.example            # settings the app reads from the environment
 ├── .gitignore
